@@ -23,4 +23,5 @@ jobs:
         run: dotnet build SchoolPrinterAutoSwitch.sln -c Release
 
       - name: Run automated test suite (25 tests)
-        run: .\tests\SchoolPrinterAutoSwitch.Tests\bin\Release\net8.0-windows\SchoolPrinterAutoSwitch.Tests.exe
+        run: dotnet run --project tests\SchoolPrinterAutoSwitch.Tests\SchoolPrinterAutoSwitch.Tests.csproj -c Release --no-build
+
