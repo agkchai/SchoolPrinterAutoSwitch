@@ -1,0 +1,145 @@
+<Window x:Class="SchoolPrinterAutoSwitch.UI.P2pPeersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="เครือข่าย P2P &amp; แชทภายในโรงเรียน — LAN Messenger"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="1040"
+        Height="640"
+        MinWidth="860"
+        MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#EEF4FB">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Left">
+                    <TextBlock x:Name="P2pHeaderTitle" Text="เครือข่าย P2P ภายในโรงเรียน (ค้นหาเครื่องพิมพ์ &amp; แชทแบบ QQ Messenger)" FontWeight="Bold" FontSize="14.5" Foreground="#0F172A"/>
+                    <TextBlock x:Name="P2pLocalInfoText" Text="เครื่องนี้: -" FontSize="12" Foreground="#475569" Margin="0,2,0,0"/>
+                </StackPanel>
+                <Button x:Name="ScanPeersBtn" DockPanel.Dock="Right" Content="🔍 สแกนหาเครื่องในวง LAN" Padding="12,6" HorizontalAlignment="Right" Click="OnScanNowClick"/>
+            </DockPanel>
+        </Border>
+
+        <!-- 2-Column Body: Left = Peers + Print, Right = QQ Messenger Chat -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.15*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Column: Peers & Remote Print -->
+            <Grid Grid.Column="0" Margin="0,0,10,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,0,0,10">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="PeerCountText" Grid.Row="0" Text="พบเครื่องในเครือข่าย: 0 เครื่อง" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <ListBox x:Name="PeersListBox" Grid.Row="1" FontFamily="Consolas" FontSize="12" SelectionChanged="OnPeerSelectionChanged"/>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Row="1" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="12">
+                    <StackPanel>
+                        <TextBlock x:Name="ActionHeaderText" Text="สั่งพิมพ์ไปยังเครื่องที่เลือก (P2P Direct Print)" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <Grid Margin="0,0,0,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="QuickTextBox" Grid.Column="0" Padding="6,5" Margin="0,0,8,0"/>
+                            <Button x:Name="SendTextBtn" Grid.Column="1" Content="สั่งพิมพ์ข้อความ" Padding="12,5" Click="OnSendTextClick"/>
+                        </Grid>
+                        <WrapPanel>
+                            <Button x:Name="SendFileBtn" Content="📄 เลือกไฟล์สั่งพิมพ์" Padding="10,5" Margin="0,0,6,0" Click="OnSendFileClick"/>
+                            <Button x:Name="OpenPeerWebBtn" Content="🌐 เปิดหน้าเว็บเครื่องนี้" Padding="10,5" Margin="0,0,8,0" Click="OnOpenPeerWebClick"/>
+                            <TextBlock x:Name="PeerActionStatusText" Text="" VerticalAlignment="Center" Foreground="#1E293B" FontSize="11.5"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Right Column: QQ-Style Messenger Chat -->
+            <Border Grid.Column="1" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Margin="0,0,0,8">
+                        <TextBlock x:Name="ChatHeaderText" Text="💬 แชทสื่อสารภายในวง LAN (QQ Messenger)" FontWeight="Bold" FontSize="14" Foreground="#1D4ED8"/>
+                        <TextBlock x:Name="ChatTargetText" Text="ผู้รับ: ทุกคนในวง LAN (Broadcast) — หรือคลิกเลือกเครื่องด้านซ้าย" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="ChatHistoryListBox"
+                             Grid.Row="1"
+                             Background="#F8FAFC"
+                             BorderBrush="#E2E8F0"
+                             FontSize="12.5"
+                             Margin="0,0,0,8"/>
+
+                    <!-- 1-Click Quick Messages -->
+                    <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+                        <Button x:Name="QuickUrgentBtn"
+                                Content="🙏 ขอพิมพ์งานด่วน"
+                                Background="#EFF6FF"
+                                BorderBrush="#93C5FD"
+                                Padding="8,4"
+                                Margin="0,0,6,4"
+                                Click="OnQuickUrgentClick"/>
+                        <Button x:Name="QuickReadyBtn"
+                                Content="✅ พร้อมพิมพ์แล้ว"
+                                Background="#DCFCE7"
+                                BorderBrush="#86EFAC"
+                                Padding="8,4"
+                                Margin="0,0,6,4"
+                                Click="OnQuickReadyClick"/>
+                        <Button x:Name="QuickBusyBtn"
+                                Content="⏳ รอสักครู่ กำลังใช้งาน"
+                                Background="#FEF3C7"
+                                BorderBrush="#FCD34D"
+                                Padding="8,4"
+                                Margin="0,0,0,4"
+                                Click="OnQuickBusyClick"/>
+                    </WrapPanel>
+
+                    <!-- Chat Input -->
+                    <Grid Grid.Row="3">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="ChatInputTextBox"
+                                 Grid.Column="0"
+                                 Padding="8,6"
+                                 Margin="0,0,8,0"
+                                 KeyDown="OnChatInputKeyDown"/>
+                        <Button x:Name="SendChatBtn"
+                                Grid.Column="1"
+                                Content="ส่งข้อความ 💬"
+                                Background="#1D4ED8"
+                                Foreground="White"
+                                FontWeight="SemiBold"
+                                Padding="14,6"
+                                Click="OnSendChatClick"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

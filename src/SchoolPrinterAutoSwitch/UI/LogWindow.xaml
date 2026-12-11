@@ -1,0 +1,75 @@
+<Window x:Class="SchoolPrinterAutoSwitch.UI.LogWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="บันทึกการทำงาน (LOG) — รายละเอียดทางเทคนิค"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="980"
+        Height="640"
+        MinWidth="820"
+        MinHeight="520"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Technical Telemetry Summary -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#CBD5E1"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,12,0">
+                    <TextBlock x:Name="TechHardwareHeader" Text="ข้อมูลฮาร์ดแวร์ PnP (Stage A &amp; B)" FontWeight="Bold" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="TechRootCountText" Text="Roots: 0" FontSize="12" Margin="0,1"/>
+                    <TextBlock x:Name="TechRootInstanceText" Text="Root Instance ID: -" FontSize="11.5" Foreground="#475569" TextTrimming="CharacterEllipsis" Margin="0,1"/>
+                    <TextBlock x:Name="TechContainerIdText" Text="ContainerId: -" FontSize="11.5" Foreground="#475569" TextTrimming="CharacterEllipsis" Margin="0,1"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,12,0">
+                    <TextBlock x:Name="TechSpoolerHeader" Text="Spooler &amp; Windows Policy" FontWeight="Bold" Margin="0,0,0,4"/>
+                    <TextBlock x:Name="TechPortOfflineText" Text="USB Port: N/A | WorkOffline: N/A" FontSize="12" Margin="0,1"/>
+                    <TextBlock x:Name="TechDiagCodeText" Text="Diagnostic Code: -" FontSize="11.5" Foreground="#475569" Margin="0,1"/>
+                    <TextBlock x:Name="TechPolicyText" Text="Policy: -" FontSize="11.5" Foreground="#475569" TextWrapping="Wrap" Margin="0,1"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <Button x:Name="RefreshLogBtn" Content="รีเฟรช LOG" Padding="12,6" Click="OnRefreshLogsClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Diagnostic Logs List -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#CBD5E1"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock x:Name="LogListHeaderText"
+                           Grid.Row="0"
+                           Text="บันทึกระบบล่าสุด (CONFIGRET Hex/Dec, รหัส Win32 และ State Transitions)"
+                           FontWeight="Bold"
+                           Margin="0,0,0,8"/>
+                <ListBox x:Name="DiagnosticLogsListBox"
+                         Grid.Row="1"
+                         FontFamily="Consolas"
+                         FontSize="11.5"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+

@@ -1,0 +1,182 @@
+<Window x:Class="SchoolPrinterAutoSwitch.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ตั้งค่าเริ่มต้น — ทะเบียนห้องเรียนและระบบ"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="980"
+        Height="660"
+        MinWidth="840"
+        MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F7FA">
+    <Grid Margin="14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Controls Bar -->
+        <Border Grid.Row="0"
+                Background="White"
+                BorderBrush="#CBD5E1"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12"
+                Margin="0,0,0,10">
+            <DockPanel>
+                <WrapPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <TextBlock x:Name="ShareNameLabelText" Text="ชื่อแชร์ LAN:" VerticalAlignment="Center" FontWeight="SemiBold" Margin="0,0,6,0"/>
+                    <TextBox x:Name="ShareNameInputBox" Width="150" Padding="6,4" Margin="0,0,12,0" Text="CanonG2010_LAN"/>
+                    <Button x:Name="ApplyShareNameButton" Content="บันทึกชื่อแชร์" Padding="10,5" Margin="0,0,12,0" Click="OnApplyShareNameClick"/>
+                </WrapPanel>
+                <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <Button x:Name="ReVerifyBtn" Content="ตรวจสอบเครื่องพิมพ์ตอนนี้" Padding="10,5" Margin="0,0,8,0" Click="OnReVerifyClick"/>
+                    <Button x:Name="PauseResumeBtn" Content="หยุดสลับอัตโนมัติ" Padding="10,5" Margin="0,0,8,0" Click="OnPauseResumeClick"/>
+                    <Button x:Name="LanguageBtn" Content="🌐 EN" FontWeight="Bold" Padding="10,5" Click="OnToggleLanguageClick"/>
+                </WrapPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Driver Version Checker & Installer Bar -->
+        <Border Grid.Row="1"
+                Background="White"
+                BorderBrush="#CBD5E1"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,8"
+                Margin="0,0,0,10">
+            <DockPanel>
+                <TextBlock x:Name="DriverStatusText"
+                           DockPanel.Dock="Left"
+                           Text="ไดรเวอร์ Canon G2010: กำลังตรวจสอบ..."
+                           VerticalAlignment="Center"
+                           FontWeight="SemiBold"
+                           Foreground="#1E293B"/>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CheckDriverBtn"
+                            Content="ตรวจสอบเวอร์ชั่นไดรเวอร์"
+                            Padding="10,4"
+                            Margin="0,0,8,0"
+                            Click="OnCheckDriverClick"/>
+                    <Button x:Name="InstallDriverBtn"
+                            Content="ติดตั้ง / ดาวน์โหลด G2010 (win-g2010-1_3-n_mcd.exe)"
+                            Background="#1D4ED8"
+                            Foreground="White"
+                            Padding="10,4"
+                            Click="OnInstallDriverClick"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main 2-Column Room Registration -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.3*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Discovered PnP Printers -->
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12"
+                    Margin="0,0,8,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel Grid.Row="0" Margin="0,0,0,8">
+                        <TextBlock x:Name="DiscoveredHeaderText"
+                                   Text="เครื่องพิมพ์ Canon G2010 ที่ตรวจพบ (กำลังเสียบอยู่ และ ประวัติใน Windows PnP)"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                        <Button x:Name="RefreshPnpBtn"
+                                Content="รีเฟรชรายการ PnP"
+                                Padding="8,4"
+                                HorizontalAlignment="Right"
+                                Click="OnRefreshCandidatesClick"/>
+                    </DockPanel>
+                    <ListBox x:Name="CandidatesListBox"
+                             Grid.Row="1"
+                             SelectionChanged="OnCandidateSelectionChanged"
+                             FontFamily="Consolas"
+                             FontSize="12"/>
+                </Grid>
+            </Border>
+
+            <!-- Right: Room Registration Editor -->
+            <Border Grid.Column="1"
+                    Background="White"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock x:Name="RegHeaderText"
+                               Grid.Row="0"
+                               Text="ลงทะเบียนห้องเรียน (1 ซีเรียล ↔ 1 ห้อง ↔ 1 คิว)"
+                               FontWeight="Bold"
+                               Margin="0,0,0,8"/>
+
+                    <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="LabelSerialText" Text="หมายเลขซีเรียล USB:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="InputSerialTextBox" Grid.Column="1" Padding="4,3"/>
+                        </Grid>
+                        <Grid Margin="0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="LabelRoomText" Text="ชื่อห้องเรียน:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="InputRoomTextBox" Grid.Column="1" Padding="4,3"/>
+                        </Grid>
+                        <Grid Margin="0,2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="135"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="LabelQueueText" Text="ชื่อคิวเครื่องพิมพ์:" VerticalAlignment="Center"/>
+                            <TextBox x:Name="InputQueueTextBox" Grid.Column="1" Padding="4,3"/>
+                        </Grid>
+                        <CheckBox x:Name="OverwriteConfirmCheckBox"
+                                  Content="ยืนยันการแก้ไขข้อมูลซีเรียล/ห้องเดิม"
+                                  Margin="0,6,0,6"/>
+                        <WrapPanel>
+                            <Button x:Name="SaveRegBtn" Content="บันทึกการลงทะเบียน" Padding="10,5" Margin="0,0,6,4" Click="OnSaveRegistrationClick"/>
+                            <Button x:Name="DeleteRegBtn" Content="ลบซีเรียลที่เลือก" Padding="10,5" Margin="0,0,6,4" Click="OnDeleteRegistrationClick"/>
+                            <Button x:Name="RestoreBakBtn" Content="กู้คืนไฟล์สำรอง .bak" Padding="10,5" Margin="0,0,0,4" Click="OnRestoreBackupClick"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="FeedbackText"
+                                   Text="เลือกเครื่องพิมพ์จากรายการด้านซ้ายเพื่อกรอกซีเรียล USB และชื่อคิวอัตโนมัติ"
+                                   FontSize="11.5"
+                                   Foreground="#334155"
+                                   TextWrapping="Wrap"
+                                   Margin="0,4,0,0"/>
+                    </StackPanel>
+
+                    <ListBox x:Name="RegistrationsListBox"
+                             Grid.Row="2"
+                             SelectionChanged="OnRegistrationListSelectionChanged"
+                             FontFamily="Consolas"
+                             FontSize="11.5"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>
+

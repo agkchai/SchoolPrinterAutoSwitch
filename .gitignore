@@ -1,0 +1,23 @@
+# .NET Build Artifacts
+bin/
+obj/
+publish/
+publish-win-x64/
+*.user
+*.suo
+*.cache
+
+# Installer Outputs & Large Driver Binaries (uploaded via GitHub Releases instead)
+installer/Output/
+installer/drivers/*.exe
+
+# Visual Studio / IDE
+.vs/
+.vscode/
+.idea/
+
+# OS & Logs
+Thumbs.db
+desktop.ini
+*.log
+*.jsonl
